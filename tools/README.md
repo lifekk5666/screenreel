@@ -1,21 +1,20 @@
 # Tools
 
-`tools/bin/` is where ScreenReel looks for a local FFmpeg/ffprobe pair. The binaries
-are **not committed** (they add ~158 MB to the repo) — provide your own.
+`tools/bin/` 是 ScreenReel 查找本机 FFmpeg / ffprobe 目录的位置。二进制**不随仓库提交**（会给仓库增加约 158 MB），请自行提供。
 
-## Option A — system FFmpeg (simplest)
+## 方案 A — 系统级 FFmpeg（最简单）
 
-Install FFmpeg so `ffmpeg` and `ffprobe` are on your `PATH`:
+装好 FFmpeg，让 `ffmpeg` 和 `ffprobe` 都在 `PATH` 上：
 
-- Windows: `winget install Gyan.FFmpeg`
-- macOS: `brew install ffmpeg`
-- Debian/Ubuntu: `sudo apt install ffmpeg`
+- Windows：`winget install Gyan.FFmpeg`
+- macOS：`brew install ffmpeg`
+- Debian/Ubuntu：`sudo apt install ffmpeg`
 
-ScreenReel uses them as-is; nothing else to do.
+ScreenReel 会直接使用它们，无需其它操作。
 
-## Option B — local copy in tools/bin/
+## 方案 B — 放进 tools/bin/ 的本机副本
 
-If you would rather not touch your global `PATH`, drop the executables here:
+如果你不想动全局 `PATH`，把可执行文件放到这里：
 
 ```
 tools/bin/ffmpeg.exe
@@ -24,8 +23,6 @@ tools/bin/ffmpeg
 tools/bin/ffprobe         # macOS / Linux
 ```
 
-The server prepends this directory to `PATH` at startup when it finds the binaries,
-so a project-local copy always wins over a system install.
+服务器启动时若发现这些二进制，会把该目录前置到 `PATH`，因此项目内的副本总是优先于系统安装。
 
-Get a build from https://ffmpeg.org/download.html (Windows: the "gyan.dev" builds are
-the common choice). Both `ffmpeg` and `ffprobe` must be present.
+可从 https://ffmpeg.org/download.html 获取（Windows 上常用 "gyan.dev" 构建）。`ffmpeg` 与 `ffprobe` 两个都必须存在。

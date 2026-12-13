@@ -1,7 +1,7 @@
 {
   "name": "screenreel",
   "version": "0.1.0",
-  "description": "Local workbench that turns screen recordings plus narration copy into finished vertical videos, powered by openvidstudio and Remotion.",
+  "description": "Local-first workbench that turns screen recordings plus narration copy into finished 16:9 (and 9:16) videos, powered by openvidstudio and Remotion.",
   "private": true,
   "license": "MIT",
   "engines": {

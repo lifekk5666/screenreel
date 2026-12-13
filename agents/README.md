@@ -1,65 +1,54 @@
-# ScreenReel recording agent (internal)
+# ScreenReel 录制 agent
 
-The Python sidecar behind the **AI 录制** button. Given a target URL and a one-line
-goal it explores the page (Playwright), plans the video into chapters, films each
-chapter with [agent-screenplay](../../node_modules/agent-screenplay) (via the pinned
-CLI), and imports the clips back into ScreenReel.
+这是 **AI 录制** 按钮背后的 Python 边车（sidecar）。给定一个目标网址和一句话目标，它会用 Playwright 探索页面、把视频规划成章节、用 [agent-screenplay](../../node_modules/agent-screenplay)（经由锁定版本的 CLI）逐章录制，再把片段导回 ScreenReel。
 
-- **Stack**: LangGraph + LangChain + DeepAgents.
-- **Model**: reuses the same OpenAI-compatible config as ScreenReel's 模型设置
-  (`studio/config.json`). Exploration is DOM/accessibility driven, so a text-only
-  model (e.g. DeepSeek) is enough.
-- **Output contract**: one JSON object per stdout line; `studio/server.mjs` relays
-  those to the UI as SSE and the agent calls `POST /api/videos/import` to land clips.
+- **技术栈**：LangGraph + LangChain + DeepAgents。
+- **模型**：复用与 ScreenReel「模型设置」相同的 OpenAI 兼容配置（`studio/config.json`）。探索是 DOM / 可访问性驱动的，纯文本模型（如 DeepSeek）即可胜任。
+- **输出协议**：每行 stdout 一个 JSON 对象；`studio/server.mjs` 把它们以 SSE 转给 UI，agent 通过 `POST /api/videos/import` 把片段落地成普通分段。
 
-## Requirements
+## 环境要求
 
-- **Python 3.10+** (DeepAgents/LangGraph do not support 3.8).
-- Node 20+ (already required by ScreenReel).
+- **Python 3.10+**（DeepAgents / LangGraph 不支持 3.8）。
+- Node 20+（ScreenReel 本身已要求）。
 
-If the default `python` on PATH is too old, point ScreenReel at a newer one:
+如果 PATH 上默认的 `python` 版本太旧，可以让 ScreenReel 指向更新的解释器：
 
 ```bash
 # Windows PowerShell
 $env:SCREENREEL_PYTHON = "C:\path\to\python3.12\python.exe"
-# or permanently set it in your shell profile
+# 或写进你的 shell 配置文件里永久生效
 ```
 
-## Install
+## 安装
 
 ```bash
-# 1) Python deps (pick the 3.10+ interpreter)
+# 1) Python 依赖（选 3.10+ 的解释器）
 python -m pip install -r agents/requirements.txt
 
-# 2) Playwright's Chromium (used for *exploration*)
+# 2) Playwright 的 Chromium（用于「探索」）
 python -m playwright install chromium
 
-# 3) agent-screenplay's own Chromium + guide (used for *recording*)
+# 3) agent-screenplay 自带的 Chromium + 指南（用于「录制」）
 npm run agent:init
 ```
 
-## Login (optional)
+## 登录（可选）
 
-For apps behind a login, capture a session once and reuse it for both exploration
-and recording:
+对于需要登录的应用，先用一次会话把登录态存下来，探索和录制都能复用：
 
 ```bash
 npx agent-screenplay login https://app.example.com
-# sign in, then close the window -> .screenplay/auth.json
+# 登录后关闭窗口 -> .screenplay/auth.json
 ```
 
-Then enter `.screenplay/auth.json` in the **AI 录制** dialog's 登录态文件 field.
-Keep that file out of git (it is already ignored).
+然后在 **AI 录制** 对话框的「登录态文件」里填 `.screenplay/auth.json`。该文件不要提交进 git（已在 `.gitignore` 中忽略）。
 
-## Run
+## 运行
 
-Start the workbench with `npm run studio`, click **AI 录制**, and fill in the title,
-target URL and one-line goal. Progress streams into the existing job panel. When it
-finishes you land on a normal ScreenReel video whose segments already have copy and
-clips; chapters that failed to record show up as “未上传录屏” and can be filled by hand.
+用 `npm run studio` 启动工作台，点击 **AI 录制**，填标题、目标网址和一句话目标。进度会实时流进现有的任务面板。完成后你会落到一个普通的 ScreenReel 视频上，分段已经带上文案和片段；录制失败的章节会显示为「未上传录屏」，可手动补齐。
 
-## Limitations
+## 限制
 
-- Web only (desktop-app recording is not wired up).
-- Sites that require a human to pass a bot check cannot be filmed automatically.
-- A failed chapter is left as an empty segment rather than aborting the whole run.
+- 仅支持网页（桌面应用的录制尚未接入）。
+- 需要人工通过验证码 / 风控的站点无法自动录制。
+- 某个章节失败时只会留一个空段，而不会中断整个任务。
