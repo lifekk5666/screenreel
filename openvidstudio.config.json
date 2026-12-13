@@ -1,0 +1,38 @@
+{
+  "hasHiggsfield": false,
+  "targetDurationSeconds": 40,
+  "music": {
+    "enabled": false
+  },
+  "videoConfig": {
+    "fps": 30,
+    "width": 1920,
+    "height": 1080
+  },
+  "layout": {
+    "default": "desktop",
+    "profiles": {
+      "desktop": { "width": 1920, "height": 1080, "fps": 30 },
+      "vertical": { "width": 1080, "height": 1920, "fps": 30 }
+    }
+  },
+  "narration": {
+    "engine": "edge-tts",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "render": {},
+  "production": {},
+  "perf": {
+    "record": {
+      "concurrency": 2,
+      "retries": 1
+    },
+    "narration": {
+      "concurrency": 4
+    },
+    "render": {
+      "concurrency": 8,
+      "incremental": true
+    }
+  }
+}

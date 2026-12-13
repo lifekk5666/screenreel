@@ -1,0 +1,42 @@
+node_modules/
+dist/
+bundle/
+
+# generated output and per-video working data
+output/*
+!output/.gitkeep
+public/audio/vo/
+public/video/*
+!public/video/.gitkeep
+public/images/*
+!public/images/.gitkeep
+studio/videos/
+studio/config.json
+.openvidstudio/
+*.part
+*.raw
+
+# generated composition source per video (kept out; rebuild via the pipeline)
+src/videos/*
+!src/videos/.registry.json
+
+# recording agent: intermediate scenarios/clips, login sessions, python cache
+studio/agents-work/
+.screenplay/
+agents/**/__pycache__/
+agents/.venv/
+
+.env
+.env.local
+
+.DS_Store
+Thumbs.db
+
+# Bundled FFmpeg binaries (158 MB) are not committed. Install FFmpeg on PATH, or
+# drop ffmpeg/ffprobe into tools/bin/ locally (fetch-tools script). See README.
+tools/bin/
+
+# Editor / agent tooling
+.commandcode/
+.vscode/
+.idea/

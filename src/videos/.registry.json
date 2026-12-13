@@ -1,0 +1,82 @@
+[
+  {
+    "id": "ReaDemo",
+    "videoName": "rea",
+    "componentName": "ReaDemo",
+    "importPath": "./videos/rea/ReaDemo",
+    "durationInFrames": 972,
+    "fps": 30,
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": "LearnOctopDemo",
+    "videoName": "learn-octop",
+    "componentName": "LearnOctopDemo",
+    "importPath": "./videos/learn-octop/LearnOctopDemo",
+    "durationInFrames": 1361,
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "id": "LearnOctopDesktop2Demo",
+    "videoName": "learn-octop-desktop-2",
+    "componentName": "LearnOctopDesktop2Demo",
+    "importPath": "./videos/learn-octop-desktop-2/LearnOctopDesktop2Demo",
+    "durationInFrames": 1322,
+    "fps": 30,
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": "LearnOctopDesktop3Demo",
+    "videoName": "learn-octop-desktop-3",
+    "componentName": "LearnOctopDesktop3Demo",
+    "importPath": "./videos/learn-octop-desktop-3/LearnOctopDesktop3Demo",
+    "durationInFrames": 1088,
+    "fps": 30,
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": "LearnOctopDesktop5Demo",
+    "videoName": "learn-octop-desktop-5",
+    "componentName": "LearnOctopDesktop5Demo",
+    "importPath": "./videos/learn-octop-desktop-5/LearnOctopDesktop5Demo",
+    "durationInFrames": 983,
+    "fps": 30,
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": "LearnOctopDesktop6Demo",
+    "videoName": "learn-octop-desktop-6",
+    "componentName": "LearnOctopDesktop6Demo",
+    "importPath": "./videos/learn-octop-desktop-6/LearnOctopDesktop6Demo",
+    "durationInFrames": 955,
+    "fps": 30,
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": "LearnOctopDesktop7Demo",
+    "videoName": "learn-octop-desktop-7",
+    "componentName": "LearnOctopDesktop7Demo",
+    "importPath": "./videos/learn-octop-desktop-7/LearnOctopDesktop7Demo",
+    "durationInFrames": 1477,
+    "fps": 30,
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": "LearnOctopDesktop8Demo",
+    "videoName": "learn-octop-desktop-8",
+    "componentName": "LearnOctopDesktop8Demo",
+    "importPath": "./videos/learn-octop-desktop-8/LearnOctopDesktop8Demo",
+    "durationInFrames": 1318,
+    "fps": 30,
+    "width": 1920,
+    "height": 1080
+  }
+]

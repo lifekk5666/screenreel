@@ -1,0 +1,49 @@
+{
+  "name": "screenreel",
+  "version": "0.1.0",
+  "description": "Local workbench that turns screen recordings plus narration copy into finished vertical videos, powered by openvidstudio and Remotion.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "studio": "node studio/server.mjs",
+    "dev:web": "vite studio/web",
+    "build:web": "vite build studio/web",
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "agent:init": "agent-screenplay init"
+  },
+  "dependencies": {
+    "@openvidstudio/core": "1.4.0",
+    "@openvidstudio/mcp-server": "1.4.0",
+    "agent-screenplay": "0.1.7",
+    "@remotion/cli": "4.0.539",
+    "@remotion/google-fonts": "4.0.539",
+    "@remotion/motion-blur": "4.0.539",
+    "@remotion/shapes": "4.0.539",
+    "@remotion/tailwind-v4": "4.0.539",
+    "@remotion/transitions": "4.0.539",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.539",
+    "tailwindcss": "4.3.3",
+    "@fontsource/jetbrains-mono": "^5.2.0",
+    "@fontsource/manrope": "^5.2.0",
+    "vue": "^3.5.0",
+    "vue-router": "^4.4.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.359",
+    "typescript": "7.0.2",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "vite": "^7.0.0"
+  },
+  "sideEffects": [
+    "*.css",
+    "./src/brand.ts"
+  ]
+}

@@ -1,0 +1,126 @@
+/* ScreenReel workbench — bright editorial shell, dark preview stage. One accent. */
+/* Latin type is self-hosted (offline-safe), latin subset only; Chinese falls back
+   to the system font — a Noto Sans SC webfont would add ~435 KB of CSS for no win. */
+@import "@fontsource/manrope/latin-400.css";
+@import "@fontsource/manrope/latin-500.css";
+@import "@fontsource/manrope/latin-600.css";
+@import "@fontsource/manrope/latin-700.css";
+@import "@fontsource/manrope/latin-800.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+
+:root {
+  --bg: #faf8f3;
+  --bg-deep: #f4f0e8;
+  --card: #fffdfa;
+  --inset: #fffefc;
+  --ink: #1c1917;
+  --ink-2: #57534e;
+  --ink-3: #a8a29e;
+  --line: #e8e3d9;
+  --line-soft: #f1ece3;
+  --accent: #c2410c;
+  --accent-hover: #9a3412;
+  --accent-soft: #fdf1ea;
+  --accent-line: #f6cbb4;
+  --ok: #15803d;
+  --ok-soft: #ecf6ef;
+  --bad: #b91c1c;
+  --bad-soft: #fdeceb;
+  --stage: #171412;
+  --stage-2: #221e1b;
+  --stage-line: #3a332e;
+  --stage-ink: #f5f1ea;
+  --stage-ink-2: #a8a29e;
+  --shadow-1: 0 1px 2px rgba(28, 25, 23, 0.05);
+  --shadow-2: 0 12px 34px -16px rgba(28, 25, 23, 0.22);
+  --shadow-3: 0 30px 80px -30px rgba(28, 25, 23, 0.4);
+  --radius: 14px;
+  --radius-lg: 20px;
+  --mono: "JetBrains Mono", Consolas, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; }
+body {
+  margin: 0;
+  font-family: Manrope, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button { font-family: inherit; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #d8d1c4; border-radius: 8px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: #c7bfb0; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ------------------------------------------------------------ buttons ----- */
+button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  padding: 8px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 550;
+  line-height: 1.35;
+  transition: border-color 0.15s, background 0.15s, color 0.15s, transform 0.1s, box-shadow 0.15s, opacity 0.15s;
+}
+button:hover { border-color: #d6cfc2; box-shadow: var(--shadow-1); }
+button:active { transform: translateY(1px); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover:not(:disabled) { background: var(--accent-hover); box-shadow: 0 8px 20px -10px rgba(194, 65, 12, 0.6); }
+button.ghost { background: transparent; }
+button.ghost:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+button.ghost-dark { background: transparent; border-color: var(--stage-line); color: var(--stage-ink); }
+button.ghost-dark:hover:not(:disabled) { border-color: var(--accent); color: #fdba74; box-shadow: none; }
+button.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+button.danger:hover:not(:disabled) { background: #991b1b; }
+button.small { padding: 5px 11px; font-size: 12px; border-radius: 8px; }
+button.block { width: 100%; border-style: dashed; color: var(--ink-2); }
+button.block:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+
+/* ------------------------------------------------------------- fields ----- */
+input, textarea, select { font-family: inherit; color: var(--ink); }
+input[type="text"], input[type="url"], input[type="password"], input:not([type]), textarea, select {
+  width: 100%;
+  font-size: 14px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--inset);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+textarea { resize: vertical; line-height: 1.65; }
+::placeholder { color: #b8b2a8; }
+
+/* ------------------------------------------------------------- utility ---- */
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.stack { display: flex; flex-direction: column; }
+.row { display: flex; align-items: center; }
+.grow { flex: 1; }
+.hidden { display: none !important; }
+
+/* skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, var(--line-soft) 25%, #f7f2e9 50%, var(--line-soft) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s ease infinite;
+  border-radius: 9px;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes pulse { 50% { opacity: 0.4; } }
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ------------------------------------------------------- transitions ------ */
+.fade-enter-active, .fade-leave-active { transition: opacity 0.2s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+.slide-enter-active { transition: opacity 0.25s var(--ease), transform 0.25s var(--ease); }
+.slide-enter-from { opacity: 0; transform: translateY(8px); }

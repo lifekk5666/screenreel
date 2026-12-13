@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+# Windows-only binaries and media stay untouched.
+*.exe binary
+*.mp4 binary
+*.mp3 binary
+*.wav binary
+*.jpg binary
+*.png binary
+*.woff binary
+*.woff2 binary
+
+package-lock.json linguist-generated=true

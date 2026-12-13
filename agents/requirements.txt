@@ -1,0 +1,6 @@
+# ScreenReel recording agent — Python 3.10+ required.
+langgraph>=0.2
+langchain>=0.3
+langchain-openai>=0.2
+deepagents>=0.0.3
+playwright>=1.44
