@@ -43,6 +43,16 @@
 
 👉 **[下载 / 观看完整成片](https://github.com/lifekk5666/screenreel/releases/latest)**
 
+### 竖屏 9:16 同样支持
+
+<div align="center">
+  <img src="./docs/assets/demo-vertical.gif" alt="ScreenReel 竖屏 9:16 成片" width="300">
+</div>
+
+同一套管线也能出竖屏 **1080×1920**（适配抖音 / Reels / Shorts 的播放安全区）。👉 **[观看竖屏成片](https://github.com/lifekk5666/screenreel/releases/latest/download/screenreel-demo-learn-octop-vertical.mp4)**
+
+> 想把某个视频切成竖屏？在该视频的 `beats.json`（或 `script.json`）里设 `"layout": "vertical"`，或把 `openvidstudio.config.json` 的 `layout.default` 改为 `vertical` 后重新「生成成片」。
+
 ## 🔧 工作原理
 
 ```mermaid

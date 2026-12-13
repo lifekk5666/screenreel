@@ -43,6 +43,16 @@ The 44-second "Learn Octop" explainer above — recording, narration, voice-over
 
 👉 **[Download / watch the full cut](https://github.com/lifekk5666/screenreel/releases/latest)**
 
+### Vertical 9:16 works too
+
+<div align="center">
+  <img src="./docs/assets/demo-vertical.gif" alt="ScreenReel vertical 9:16 output" width="300">
+</div>
+
+The same pipeline also renders vertical **1080×1920** (fits the Douyin / Reels / Shorts playback safe area). 👉 **[Watch the vertical cut](https://github.com/lifekk5666/screenreel/releases/latest/download/screenreel-demo-learn-octop-vertical.mp4)**
+
+> Want a specific video in vertical? Set `"layout": "vertical"` in that video's `beats.json` (or `script.json`), or switch `layout.default` in `openvidstudio.config.json` to `vertical`, then re-generate.
+
 ## 🔧 How it works
 
 ```mermaid
