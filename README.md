@@ -15,7 +15,7 @@
 
 <img src="./docs/assets/demo.gif" alt="ScreenReel：AI 录制网页 → 自动配音 → 镜头特效 → 导出成片" width="840">
 
-<sub>☝️ 这支 44 秒的课程讲解成片，就是 ScreenReel 自己做的 —— <a href="#-看完整效果">看完整版</a></sub>
+<sub>☝️ 这支 44 秒的课程讲解成片，就是 ScreenReel 自己做的 —— <a href="https://github.com/lifekk5666/screenreel/releases/latest">看完整版</a></sub>
 
 </div>
 

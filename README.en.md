@@ -15,7 +15,7 @@ Local-first · desktop 16:9 / vertical 9:16 · rendered with [Remotion](https://
 
 <img src="./docs/assets/demo.gif" alt="ScreenReel: AI films a web page → auto voice-over → camera effects → export" width="840">
 
-<sub>☝️ This 44-second explainer was produced by ScreenReel itself — <a href="#-see-it-in-action">watch the full cut</a></sub>
+<sub>☝️ This 44-second explainer was produced by ScreenReel itself — <a href="https://github.com/lifekk5666/screenreel/releases/latest">watch the full cut</a></sub>
 
 </div>
 
